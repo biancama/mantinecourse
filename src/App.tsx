@@ -1,16 +1,20 @@
 import '@mantine/core/styles.css';
 import '@mantine/notifications/styles.css';
-import { Notifications } from '@mantine/notifications';
-
 import { MantineProvider } from '@mantine/core';
-import { Router } from './Router';
+import { Notifications } from '@mantine/notifications';
+import { UserProvider } from '@/context/useAuth';
 import { theme } from './theme';
+
 
 export default function App() {
   return (
     <MantineProvider theme={theme}>
+      <UserProvider>
+
+
       <Notifications />
-      <Router />
+
+      </UserProvider>
     </MantineProvider>
   );
 }
